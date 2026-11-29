@@ -6,18 +6,17 @@ Dates reflect when each change merged into `main` (UTC).
 
 - Document the 21 character subreddit name limit in the README and changelog. [#51](https://github.com/rodneyg/reddit-analytics/pull/51)
 
-## 2026-11-27
-
-- Convert posting times using the current week so local recommendations follow daylight saving changes. [#46](https://github.com/rodneyg/reddit-analytics/pull/46)
-- Keep completed results when Escape closes the export menu or subreddit suggestions. [#47](https://github.com/rodneyg/reddit-analytics/pull/47)
-
 ## 2026-11-28
 
 - Reject subreddit names longer than 21 characters in single and bulk analysis, returning a validation error before backend analysis. [#50](https://github.com/rodneyg/reddit-analytics/pull/50)
 
-## 2026-11-26
+## 2026-11-27
 
+- Convert posting times using the current week so local recommendations follow daylight saving changes. [#46](https://github.com/rodneyg/reddit-analytics/pull/46)
+- Keep completed results when Escape closes the export menu or subreddit suggestions. [#47](https://github.com/rodneyg/reddit-analytics/pull/47)
 - Show how many posts support each best time, heatmap slot, and single or bulk slot export. [#48](https://github.com/rodneyg/reddit-analytics/pull/48)
+
+## 2026-11-26
 - Reuse subreddit lookups in bulk analysis when inputs repeat, while keeping one result row for each input. [#41](https://github.com/rodneyg/reddit-analytics/pull/41)
 - Use **Save image** to download a PNG of your single or bulk results. [#13](https://github.com/rodneyg/reddit-analytics/pull/13)
 - Keep completed results and downloads tied to the submitted subreddit and date range while you edit the form. [#37](https://github.com/rodneyg/reddit-analytics/pull/37)
