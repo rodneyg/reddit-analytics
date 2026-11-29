@@ -80,7 +80,7 @@ technology, programming
 - Up to 10 subreddits per request
 - Estimated progress while the batch runs
 - Tabbed interface for easy browsing between results
-- Accepts subreddit names with an optional `r/` or `/r/` prefix. Names may use only letters, numbers, and underscores. The form splits input on commas, spaces, newlines, and bullet markers, including hyphens. If a resulting entry contains invalid characters, its tab shows "Invalid subreddit name".
+- Accepts subreddit names with an optional `r/` or `/r/` prefix. Names may use only letters, numbers, and underscores, and can be up to 21 characters long. The form splits input on commas, spaces, newlines, and bullet markers, including hyphens. If a resulting entry contains invalid characters, its tab shows "Invalid subreddit name".
 - JSON export and separate CSV exports for best times and heatmap data
 
 ---
