@@ -2,6 +2,10 @@
 
 Dates reflect when each change merged into `main` (UTC).
 
+## 2026-11-28
+
+- Reject subreddit names longer than 21 characters in single and bulk analysis, returning a validation error before backend analysis. [#50](https://github.com/rodneyg/reddit-analytics/pull/50)
+
 ## 2026-11-26
 
 - Show how many posts support each best time, heatmap slot, and single or bulk slot export. [#48](https://github.com/rodneyg/reddit-analytics/pull/48)
