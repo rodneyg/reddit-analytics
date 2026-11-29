@@ -2,6 +2,15 @@
 
 Dates reflect when each change merged into `main` (UTC).
 
+## 2026-11-29
+
+- Document the 21 character subreddit name limit in the README and changelog. [#51](https://github.com/rodneyg/reddit-analytics/pull/51)
+
+## 2026-11-27
+
+- Convert posting times using the current week so local recommendations follow daylight saving changes. [#46](https://github.com/rodneyg/reddit-analytics/pull/46)
+- Keep completed results when Escape closes the export menu or subreddit suggestions. [#47](https://github.com/rodneyg/reddit-analytics/pull/47)
+
 ## 2026-11-28
 
 - Reject subreddit names longer than 21 characters in single and bulk analysis, returning a validation error before backend analysis. [#50](https://github.com/rodneyg/reddit-analytics/pull/50)
