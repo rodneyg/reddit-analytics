@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { analyzerDeadline, AnalyzerNoPostsError, AnalyzerWakingError, fetchAnalysis } from "@/lib/analyzer-backend"
+import { analyzerDeadline, AnalyzerNoPostsError, AnalyzerPrivateSubredditError, AnalyzerRateLimitedError, AnalyzerWakingError, fetchAnalysis } from "@/lib/analyzer-backend"
 import { normalizeAnalysisDays, normalizeSubreddit } from "@/lib/analyzer-input"
 
 export const maxDuration = 60
@@ -36,6 +36,12 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(data)
   } catch (error) {
+    if (error instanceof AnalyzerPrivateSubredditError) {
+      return NextResponse.json({ error: error.message }, { status: 403 })
+    }
+    if (error instanceof AnalyzerRateLimitedError) {
+      return NextResponse.json({ error: error.message }, { status: 429 })
+    }
     if (error instanceof AnalyzerNoPostsError) {
       return NextResponse.json({ error: error.message }, { status: 404 })
     }
