@@ -6,6 +6,18 @@ export class AnalyzerWakingError extends Error {
   }
 }
 
+export class AnalyzerPrivateSubredditError extends Error {
+  constructor() {
+    super("This subreddit is private or restricted and cannot be read.")
+  }
+}
+
+export class AnalyzerRateLimitedError extends Error {
+  constructor() {
+    super("Reddit is limiting requests. Please try again in a few minutes.")
+  }
+}
+
 export class AnalyzerNoPostsError extends Error {
   constructor() {
     super("No posts found for this subreddit. Check the spelling or try a longer date range.")
@@ -23,6 +35,12 @@ export async function fetchAnalysis(subreddit: string, days: string, signal: Abo
   try {
     const response = await fetch(`https://reddit-analyzer-backend.onrender.com/analyze?${params}`, { signal })
 
+    if (response.status === 403) {
+      throw new AnalyzerPrivateSubredditError()
+    }
+    if (response.status === 429) {
+      throw new AnalyzerRateLimitedError()
+    }
     if (response.status === 404) {
       throw new AnalyzerNoPostsError()
     }

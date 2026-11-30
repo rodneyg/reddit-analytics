@@ -55,3 +55,20 @@ test("shares a no-posts result within the batch and retries on a later request",
   ])
   assert.equal(fetch.mock.callCount(), 2)
 })
+
+
+test("returns clear private and rate limited errors in bulk results", async (t) => {
+  const messages = new Map([
+    ["privatefixture", [403, "This subreddit is private or restricted and cannot be read."]],
+    ["limitedfixture", [429, "Reddit is limiting requests. Please try again in a few minutes."]],
+  ])
+  t.mock.method(globalThis, "fetch", async (url) => {
+    const subreddit = new URL(url).searchParams.get("subreddit")
+    return new Response(null, { status: messages.get(subreddit)[0] })
+  })
+
+  assert.deepEqual(await analyze(["privatefixture", "limitedfixture"]), [
+    { subreddit: "privatefixture", error: messages.get("privatefixture")[1] },
+    { subreddit: "limitedfixture", error: messages.get("limitedfixture")[1] },
+  ])
+})
