@@ -89,6 +89,8 @@ technology, programming
 
 - If a subreddit has no posts to analyze, check its spelling. Try a longer date range.
 - When a batch returns individual failures, the affected subreddit tabs show the errors alongside the successful results. The export menu is available when at least one analysis succeeds.
+- If the analyzer says a subreddit is private or restricted, it cannot be read. Try a public subreddit.
+- If it says Reddit is limiting requests, wait a few minutes and try again. Error messages are announced to screen readers.
 - If the analyzer says the backend is waking up, wait a few seconds and select **Retry**. In bulk mode, this retries the whole batch.
 
 ## 🚀 Get Started
