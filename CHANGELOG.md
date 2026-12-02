@@ -2,9 +2,12 @@
 
 Dates reflect when each change merged into `main` (UTC).
 
-## 2026-11-29
+## 2026-11-30
 
 - Explain when a subreddit is private or restricted, or when Reddit is limiting requests, in single and bulk analysis. [#54](https://github.com/rodneyg/reddit-analytics/pull/54)
+
+## 2026-11-29
+
 - Document the 21 character subreddit name limit in the README and changelog. [#51](https://github.com/rodneyg/reddit-analytics/pull/51)
 
 ## 2026-11-28
