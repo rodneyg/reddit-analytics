@@ -69,6 +69,7 @@ export function SubredditAutocomplete({ value, onValueChange, placeholder = "Ent
     <div className={cn("relative", className)} onKeyDown={handleKeyDown}>
       <Input
         ref={inputRef}
+        aria-label="Subreddit name"
         placeholder={placeholder}
         value={value}
         onChange={handleInputChange}

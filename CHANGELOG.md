@@ -2,6 +2,10 @@
 
 Dates reflect when each change merged into `main` (UTC).
 
+## 2026-12-02
+
+- Name the subreddit inputs for screen readers and enlarge the help and keyboard shortcut buttons to a 44px touch target.
+
 ## 2026-11-30
 
 - Explain when a subreddit is private or restricted, or when Reddit is limiting requests, in single and bulk analysis. [#54](https://github.com/rodneyg/reddit-analytics/pull/54)
