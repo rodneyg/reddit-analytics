@@ -4,7 +4,7 @@ Dates reflect when each change merged into `main` (UTC).
 
 ## 2026-12-02
 
-- Name the subreddit inputs for screen readers and enlarge the help and keyboard shortcut buttons to a 44px touch target.
+- Name the subreddit inputs for screen readers and enlarge the help and keyboard shortcut buttons to a 44px touch target. [#58](https://github.com/rodneyg/reddit-analytics/pull/58)
 
 ## 2026-11-30
 
