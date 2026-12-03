@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect, useRef } from "react"
+import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -13,10 +14,7 @@ import { Label } from "@/components/ui/label"
 import { Camera, Loader2, Download, HelpCircle, Keyboard } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { Progress } from "@/components/ui/progress"
-import SubredditHeatmap from "@/components/subreddit-heatmap"
 import BestTimesList from "@/components/best-times-list"
-import BulkResults from "@/components/bulk-results"
-import ComparisonMode from "@/components/comparison-mode"
 import { SubredditAutocomplete } from "@/components/subreddit-autocomplete"
 import { AnalysisResultsSkeleton } from "@/components/loading-skeletons"
 import { normalizeSubreddit } from "@/lib/analyzer-input"
@@ -24,6 +22,16 @@ import { stopEscapePropagation } from "@/lib/escape-dismissal"
 import AnalysisSampleSummary, { type AnalysisSample } from "@/components/analysis-sample"
 import type { BulkResult } from "@/lib/bulk-export"
 import { parseSubreddits, exportToJSON, exportToCSV, formatTimeRange, captureScreenshot } from "@/lib/utils"
+
+const SubredditHeatmap = dynamic(() => import("@/components/subreddit-heatmap"), {
+  loading: () => <AnalysisResultsSkeleton />,
+})
+const BulkResults = dynamic(() => import("@/components/bulk-results"), {
+  loading: () => <AnalysisResultsSkeleton />,
+})
+const ComparisonMode = dynamic(() => import("@/components/comparison-mode"), {
+  loading: () => <AnalysisResultsSkeleton />,
+})
 
 const timeRanges = ["1", "3", "7", "30", "90"]
 
