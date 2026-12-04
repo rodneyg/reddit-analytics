@@ -2,6 +2,10 @@
 
 Dates reflect when each change merged into `main` (UTC).
 
+## 2026-12-04
+
+- Stack the analysis controls on narrow screens and make the submit button full width, so the form fits mobile screens without horizontal scrolling. [#62](https://github.com/rodneyg/reddit-analytics/pull/62)
+
 ## 2026-12-03
 
 - Load analysis charts, bulk results, and comparison views only when requested, with loading skeletons while they load. [#60](https://github.com/rodneyg/reddit-analytics/pull/60)
